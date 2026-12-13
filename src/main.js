@@ -1,7 +1,7 @@
 import "./style.css";
 /* ===== CONFIG ===== */
 import {CHECKOUT, PRECO, checkoutUrl, track, saveLead, pixel} from "./track.js";
-var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp"};
+var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp"};
 
 var STEPS=[
  {t:"intro"},
@@ -83,11 +83,12 @@ function watch(){
 }
 function countUp(el,to){var t0=Date.now(),D=1700;(function f(){var p=Math.min(1,(Date.now()-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})()}
 
+function ba(n,cap){return '<div class="ba rv"><div class="bi"><img src="'+IMG["b"+n]+'" alt="Antes e depois" loading="lazy"></div><p class="bc">'+cap+'</p><small>Imagem ilustrativa. Os resultados variam.</small></div>'}
 function intro(){
   put('<h1 style="text-align:center;margin-top:6px">Seu corpo é a sua <span style="text-shadow:0 0 24px #fff">academia</span></h1>'+
   '<p class="sub" style="text-align:center;margin:12px 4px 0">Descubra seu nível na calistenia e receba um plano de 12 semanas pro seu corpo. Leva 2 minutos.</p>'+
   '<div class="hero"><img src="'+IMG.frente+'" alt=""></div>'+
-  '<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
+  ba(1,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
   '<div class="foot"><button class="btn pulse" id="go">COMEÇAR O TESTE</button><p class="hint">Só o peso do seu corpo. Sem academia.</p></div>');
   document.getElementById("go").onclick=next;
 }
@@ -116,12 +117,12 @@ function inter(s){
   if(k==1){
     h='<div class="inter"><div class="pic"><img src="'+IMG.lado+'" alt=""></div><h2 style="margin-top:6px">Você não precisa de academia pra mudar o corpo</h2>'+
     '<p>Seu objetivo é <b>'+L.objf[A.obj||"massa"]+'</b>. A calistenia combina com isso porque trabalha o corpo inteiro junto: <b>peito, costas, ombros, braços e abdômen</b>.</p>'+
-    '<p style="margin-top:12px">O peso do seu corpo é a carga. Conforme você fica mais forte, o exercício fica mais difícil de um jeito controlado, e é isso que muda o shape. O que falta pra maioria é <b>um plano certo pro nível de cada um</b>.</p></div>';
+    '<p style="margin-top:12px">O peso do seu corpo é a carga. Conforme você fica mais forte, o exercício fica mais difícil de um jeito controlado, e é isso que muda o shape. O que falta pra maioria é <b>um plano certo pro nível de cada um</b>.</p>'+ba(5,'Corpo comum, sem academia: o que a calistenia busca')+'</div>';
   }else if(k==2){
     var B=bars().slice(0,3);
     h='<div class="inter rv"><span class="kick">Seu ponto de partida</span><h2 style="margin-top:6px">Já dá pra ver onde você está</h2><p style="margin-bottom:16px">Com o que você respondeu, esse é o seu mapa de força hoje:</p>'+
     '<div class="glow box" style="margin:0 0 14px">'+barsHtml(B,false)+'</div>'+
-    '<p>Não é pra se comparar com ninguém. É só o <b>ponto zero</b> do seu plano. Daqui pra frente, cada barra dessas só tem um caminho: subir.</p></div>';
+    '<p>Não é pra se comparar com ninguém. É só o <b>ponto zero</b> do seu plano. Daqui pra frente, cada barra dessas só tem um caminho: subir.</p>'+ba(3,'Antes e depois de quem segue um plano')+'</div>';
   }else{
     h='<div class="inter rv"><span class="kick">Seu caminho</span><h2 style="margin-top:6px">Treinar com plano muda o jogo</h2><p style="margin-bottom:14px">Uma estimativa de como a sua evolução pode ficar nas próximas 12 semanas:</p>'+
     '<div class="glow chart"><svg viewBox="0 0 320 190"><g stroke="rgba(255,255,255,.07)"><path d="M10 30H310M10 80H310M10 130H310"/></g>'+
@@ -131,7 +132,7 @@ function inter(s){
     '<text x="12" y="176" fill="#9a9a9a" font-size="11" font-family="Inter">Hoje</text><text x="306" y="176" fill="#9a9a9a" font-size="11" font-family="Inter" text-anchor="end">12 semanas</text>'+
     '<text class="gd" x="300" y="10" fill="#FFD60A" font-size="11" font-weight="700" font-family="Inter" text-anchor="end">Seu corpo mudando</text></svg>'+
     '<div class="lg"><span>Com plano certo</span><span>Treinando sem rumo</span></div><p class="note">Estimativa ilustrativa. O resultado depende de constância, alimentação e descanso.</p></div>'+
-    '<p>Quem treina <b>sem plano</b> costuma repetir o mesmo treino e travar. Quem segue um plano pro próprio nível <b>sempre sabe o próximo passo</b>.</p></div>';
+    '<p>Quem treina <b>sem plano</b> costuma repetir o mesmo treino e travar. Quem segue um plano pro próprio nível <b>sempre sabe o próximo passo</b>.</p>'+ba(4,'Até onde dá pra chegar seguindo o plano')+'</div>';
   }
   put(h+btn);document.getElementById("go").onclick=next;
 }
@@ -209,6 +210,7 @@ function offer(){
    '<div class="ck"><i>✓</i><span><b>Objetivos pra buscar depois,</b> como a primeira barra e a parada de mão.</span></div></div></div>'+
   '<div class="rv"><div class="vs"><div class="no"><h4>Academia</h4><p>Mensalidade todo mês</p><p>Deslocamento e horário</p><p>Ficha genérica</p><p>Treina quando abre</p></div>'+
    '<div class="yes"><h4>Protocolo Titã</h4><p>Pagamento único</p><p>Treina em casa</p><p>Plano pro seu nível</p><p>Treina a hora que quiser</p></div></div></div>'+
+  '<div class="rv">'+ba(2,'Quem segue o plano até o fim')+'</div>'+
   '<div class="rv price"><div class="k">ACESSO IMEDIATO · PAGAMENTO ÚNICO</div><div class="v3"><small>R$</small>'+PRECO+'</div><p>Sem mensalidade. Você paga uma vez e treina quando e onde quiser.</p>'+
    '<a class="btn y" href="'+checkoutUrl()+'" target="_blank" rel="noopener">QUERO O PROTOCOLO TITÃ</a></div>'+
   '<div class="rv"><div class="glow gar"><div class="sel">7</div><p><b>Garantia de 7 dias.</b> Entrou, olhou o app e não era o que você esperava? Peça o reembolso dentro de 7 dias.</p></div></div>'+
