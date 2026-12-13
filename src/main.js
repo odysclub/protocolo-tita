@@ -59,7 +59,7 @@ function diasTxt(){var d=dkey();return d=="3"?"2 a 3":d=="4"?"4":"5 ou mais"}
 
 function bar(i){
   var s=STEPS[i],show=i>=1&&i<=CT,pct=Math.round(i/CT*100);
-  topEl.innerHTML='<div class="top"><button class="back" id="bk" '+(show&&i>1?'':'hidden')+' aria-label="Voltar">←</button>'+logo()+'<span class="cnt">'+(show?i+'/'+CT:'')+'</span></div>'+(show?'<div class="prog"><i style="width:'+pct+'%"></i></div>':'');
+  topEl.innerHTML='<div class="top"><button class="back" id="bk" '+(show&&i>1?'':'hidden')+' aria-label="Voltar">←</button>'+logo()+'<span class="cnt"></span></div>'+(show?'<div class="prog"><i style="width:'+pct+'%"></i></div>':'');
   var b=document.getElementById("bk");if(b)b.onclick=function(){go(i-1,true)};
 }
 function go(i,back){
