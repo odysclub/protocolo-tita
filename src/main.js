@@ -212,8 +212,7 @@ function offer(){
   '<div class="rv price"><div class="k">ACESSO IMEDIATO · PAGAMENTO ÚNICO</div><div class="v3"><small>R$</small>'+PRECO+'</div><p>Sem mensalidade. Você paga uma vez e treina quando e onde quiser.</p>'+
    '<a class="btn y" href="'+checkoutUrl()+'" target="_blank" rel="noopener">QUERO O PROTOCOLO TITÃ</a></div>'+
   '<div class="rv"><div class="glow gar"><div class="sel">7</div><p><b>Garantia de 7 dias.</b> Entrou, olhou o app e não era o que você esperava? Peça o reembolso dentro de 7 dias.</p></div></div>'+
-  '<div class="rv"><div class="glow close"><h3>As próximas 12 semanas vão passar de qualquer jeito</h3><p>A única pergunta é: você vai chegar lá com o corpo que quer, ou ainda procurando por onde começar? <b style="color:#fff">Seu plano já está montado.</b></p>'+
-   '<a class="btn y" href="'+checkoutUrl()+'" target="_blank" rel="noopener">COMEÇAR MEU PLANO AGORA</a></div></div>'+
+  '<div class="rv"><div class="glow close"><h3>As próximas 12 semanas vão passar de qualquer jeito</h3><p>A única pergunta é: você vai chegar lá com o corpo que quer, ou ainda procurando por onde começar? <b style="color:#fff">Seu plano já está montado.</b></p></div></div>'+
   '<h2 style="font-size:24px;margin-top:22px">Dúvidas comuns</h2>'+
   '<details class="glow"><summary>Preciso de algum equipamento?</summary><p>Pra começar, não. O app tem treinos só com o peso do corpo. Uma barra fixa ajuda a evoluir nos exercícios de puxar, mas você começa sem ela.</p></details>'+
   '<details class="glow"><summary>Serve pra quem nunca treinou?</summary><p>Sim. O primeiro passo é um teste de nível, e os treinos de iniciante começam do básico.</p></details>'+
@@ -221,6 +220,7 @@ function offer(){
   '<details class="glow"><summary>Quanto tempo por dia eu preciso?</summary><p>Você escolhe. O plano é montado pro tempo que você tem por treino.</p></details>'+
   '<div class="legal">Resultados variam de pessoa pra pessoa e dependem de constância, alimentação e descanso.</div>');
   sticky.classList.add("show");
+  try{var pb=app.querySelector(".price .btn");if(pb&&"IntersectionObserver" in window){new IntersectionObserver(function(e){sticky.classList.toggle("show",!e[0].isIntersecting)},{threshold:.6}).observe(pb)}}catch(_){}
 }
 document.querySelectorAll(".rev [data-go]").forEach(function(b){b.onclick=function(){
   var d={obj:"massa",area:"peito",idade:"25",corpo:"normal",exp:"1",flex:"1",barra:"1",prancha:"1",local:"casa0",dias:"4",tempo:"40",alim:"1",obst:"const",comp:"2"};
