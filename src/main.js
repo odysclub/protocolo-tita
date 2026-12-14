@@ -132,7 +132,7 @@ function inter(s){
     '<text x="12" y="176" fill="#9a9a9a" font-size="11" font-family="Inter">Hoje</text><text x="306" y="176" fill="#9a9a9a" font-size="11" font-family="Inter" text-anchor="end">12 semanas</text>'+
     '<text class="gd" x="300" y="10" fill="#FFD60A" font-size="11" font-weight="700" font-family="Inter" text-anchor="end">Seu corpo mudando</text></svg>'+
     '<div class="lg"><span>Com plano certo</span><span>Treinando sem rumo</span></div><p class="note">Estimativa ilustrativa. O resultado depende de constância, alimentação e descanso.</p></div>'+
-    '<p>Quem treina <b>sem plano</b> costuma repetir o mesmo treino e travar. Quem segue um plano pro próprio nível <b>sempre sabe o próximo passo</b>.</p>'+ba(4,'Até onde dá pra chegar seguindo o plano')+'</div>';
+    '<p>Quem treina <b>sem plano</b> costuma repetir o mesmo treino e travar. Quem segue um plano pro próprio nível <b>sempre sabe o próximo passo</b>.</p>'+'</div>';
   }
   put(h+btn);document.getElementById("go").onclick=next;
 }
