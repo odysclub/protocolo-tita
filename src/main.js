@@ -1,7 +1,7 @@
 import "./style.css";
 /* ===== CONFIG ===== */
 import {CHECKOUT, PRECO, checkoutUrl, track, saveLead, pixel} from "./track.js";
-var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp",b6:"/assets/ba6.webp",b7:"/assets/ba7.webp"};
+var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp",b6:"/assets/ba6.webp"};
 
 var STEPS=[
  {t:"intro"},
@@ -88,7 +88,7 @@ function intro(){
   put('<h1 style="text-align:center;margin-top:6px">Seu corpo é a sua <span style="text-shadow:0 0 24px #fff">academia</span></h1>'+
   '<p class="sub" style="text-align:center;margin:12px 4px 0">Descubra seu nível na calistenia e receba um plano de 12 semanas pro seu corpo. Leva 2 minutos.</p>'+
   '<div class="hero"><img src="'+IMG.frente+'" alt=""></div>'+
-  ba(7,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
+  ba(4,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
   '<div class="foot"><button class="btn pulse" id="go">COMEÇAR O TESTE</button><p class="hint">Só o peso do seu corpo. Sem academia.</p></div>');
   document.getElementById("go").onclick=next;
 }
