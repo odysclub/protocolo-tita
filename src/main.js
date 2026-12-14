@@ -1,7 +1,7 @@
 import "./style.css";
 /* ===== CONFIG ===== */
 import {CHECKOUT, PRECO, checkoutUrl, track, saveLead, pixel} from "./track.js";
-var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp",b6:"/assets/ba6.webp"};
+var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp",b6:"/assets/ba6.webp"};
 
 var STEPS=[
  {t:"intro"},
