@@ -1,7 +1,7 @@
 import "./style.css";
 /* ===== CONFIG ===== */
 import {CHECKOUT, PRECO, checkoutUrl, track, saveLead, pixel} from "./track.js";
-var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp"};
+var IMG={frente:"/assets/char_frente.webp",lado:"/assets/char_lado.webp",torso:"/assets/char_torso.webp",musc:"/assets/char_musculos.webp",a1:"/assets/app_1.webp",a2:"/assets/app_2.webp",a3:"/assets/app_3.webp",b1:"/assets/ba1.webp",b2:"/assets/ba2.webp",b3:"/assets/ba3.webp",b4:"/assets/ba4.webp",b5:"/assets/ba5.webp",b6:"/assets/ba6.webp",b7:"/assets/ba7.webp"};
 
 var STEPS=[
  {t:"intro"},
@@ -88,7 +88,7 @@ function intro(){
   put('<h1 style="text-align:center;margin-top:6px">Seu corpo é a sua <span style="text-shadow:0 0 24px #fff">academia</span></h1>'+
   '<p class="sub" style="text-align:center;margin:12px 4px 0">Descubra seu nível na calistenia e receba um plano de 12 semanas pro seu corpo. Leva 2 minutos.</p>'+
   '<div class="hero"><img src="'+IMG.frente+'" alt=""></div>'+
-  ba(2,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
+  ba(7,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
   '<div class="foot"><button class="btn pulse" id="go">COMEÇAR O TESTE</button><p class="hint">Só o peso do seu corpo. Sem academia.</p></div>');
   document.getElementById("go").onclick=next;
 }
@@ -210,7 +210,7 @@ function offer(){
    '<div class="ck"><i>✓</i><span><b>Objetivos pra buscar depois,</b> como a primeira barra e a parada de mão.</span></div></div></div>'+
   '<div class="rv"><div class="vs"><div class="no"><h4>Academia</h4><p>Mensalidade todo mês</p><p>Deslocamento e horário</p><p>Ficha genérica</p><p>Treina quando abre</p></div>'+
    '<div class="yes"><h4>Protocolo Titã</h4><p>Pagamento único</p><p>Treina em casa</p><p>Plano pro seu nível</p><p>Treina a hora que quiser</p></div></div></div>'+
-  '<div class="rv">'+ba(1,'Quem segue o plano até o fim')+'</div>'+
+  '<div class="rv">'+ba(6,'Quem segue o plano até o fim')+'</div>'+
   '<div class="rv price"><div class="k">ACESSO IMEDIATO · PAGAMENTO ÚNICO</div><div class="v3"><small>R$</small>'+PRECO+'</div><p>Sem mensalidade. Você paga uma vez e treina quando e onde quiser.</p>'+
    '<a class="btn y" href="'+checkoutUrl()+'" target="_blank" rel="noopener">QUERO O PROTOCOLO TITÃ</a></div>'+
   '<div class="rv"><div class="glow gar"><div class="sel">7</div><p><b>Garantia de 7 dias.</b> Entrou, olhou o app e não era o que você esperava? Peça o reembolso dentro de 7 dias.</p></div></div>'+
