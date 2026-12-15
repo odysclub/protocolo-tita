@@ -74,31 +74,33 @@ function dash(keepScroll) {
   const kpis = [
     kpi("Acessos", V, `pessoas que abriram o quiz`),
     kpi("Iniciaram", n(1), `<b>${fp(pct(n(1), V))}</b> dos acessos`),
-    kpi("Deixaram contato", T.leads, `<b>${fp(pct(T.leads, V))}</b> dos acessos · ${T.leads_whatsapp} com WhatsApp`),
+    kpi("Terminaram o quiz", T.leads, `<b>${fp(pct(T.leads, V))}</b> dos acessos${T.leads_whatsapp ? ` · ${T.leads_whatsapp} deixaram WhatsApp (antes)` : ""}`),
     kpi("Viram o resultado", n(21), `<b>${fp(pct(n(21), V))}</b> dos acessos`),
     kpi("Viram a oferta", n(22), `<b>${fp(pct(n(22), V))}</b> dos acessos`),
     kpi("Clicaram no checkout", T.clicks, `<b>${fp(pct(T.clicks, V))}</b> dos acessos · <b>${fp(pct(T.clicks, n(22)))}</b> de quem viu a oferta`, "y")
   ].join("");
 
   /* funil */
+  const SKIP = 19, pv = i => (i - 1 === SKIP ? i - 2 : i - 1);
   let worst = { i: -1, d: 0 };
-  for (let i = 1; i <= 22; i++) { const p = n(i - 1); if (p >= 5) { const d = (p - n(i)) / p; if (d > worst.d) worst = { i, d }; } }
+  for (let i = 1; i <= 22; i++) { if (i === SKIP) continue; const p = n(pv(i)); if (p >= 5) { const d = (p - n(i)) / p; if (d > worst.d) worst = { i, d }; } }
   const rows = STEP_NAMES.map((nm, i) => {
-    const drop = i > 0 && n(i - 1) > 0 ? Math.round((n(i - 1) - n(i)) / n(i - 1) * 100) : null;
+    if (i === SKIP) return "";
+    const drop = i > 0 && n(pv(i)) > 0 ? Math.round((n(pv(i)) - n(i)) / n(pv(i)) * 100) : null;
     const cls = i === worst.i ? "worst" : drop !== null && drop >= 15 ? "bad" : "";
     return `<div class="fr ${i === worst.i ? "mark" : ""}"><span class="n0">${i}</span><span class="nm" title="${esc(nm)}">${esc(nm)}</span>
       <span class="tr"><i style="width:${V ? n(i) / V * 100 : 0}%"></i></span><span class="num">${n(i)}</span><span class="pc">${fp(pct(n(i), V))}</span>
       <span class="dr ${cls}">${drop === null ? "" : "−" + drop + "%"}</span></div>`;
   }).join("");
   const garg = worst.i > 0
-    ? `<div class="gargalo">Maior saída: entre <b>${esc(STEP_NAMES[worst.i - 1])}</b> e <b>${esc(STEP_NAMES[worst.i])}</b>. Perdeu <b>${n(worst.i - 1) - n(worst.i)} pessoas (−${Math.round(worst.d * 100)}%)</b> nessa passagem. Vale olhar essa tela primeiro.</div>` : "";
+    ? `<div class="gargalo">Maior saída: entre <b>${esc(STEP_NAMES[pv(worst.i)])}</b> e <b>${esc(STEP_NAMES[worst.i])}</b>. Perdeu <b>${n(pv(worst.i)) - n(worst.i)} pessoas (−${Math.round(worst.d * 100)}%)</b> nessa passagem. Vale olhar essa tela primeiro.</div>` : "";
 
   /* diário */
   const D = S.daily, mx = Math.max(1, ...D.map(d => d.visitors), ...D.map(d => d.leads));
   const bw = Math.max(6, Math.min(22, 560 / Math.max(1, D.length) / 3.4)), gap = 560 / Math.max(1, D.length);
   const bars = D.map((d, i) => {
     const x = 50 + i * gap + gap / 2 - bw * 1.5, h = v => v / mx * 150, lab = d.day.slice(8, 10) + "/" + d.day.slice(5, 7);
-    return `<g><title>${lab}: ${d.visitors} acessos, ${d.leads} contatos, ${d.clicks} cliques</title>
+    return `<g><title>${lab}: ${d.visitors} acessos, ${d.leads} terminaram, ${d.clicks} cliques</title>
      <rect x="${x}" y="${170 - h(d.visitors)}" width="${bw}" height="${h(d.visitors)}" rx="3" fill="#fff"/>
      <rect x="${x + bw + 2}" y="${170 - h(d.leads)}" width="${bw}" height="${h(d.leads)}" rx="3" fill="#FFD60A"/>
      <rect x="${x + 2 * bw + 4}" y="${170 - h(d.clicks)}" width="${bw}" height="${h(d.clicks)}" rx="3" fill="#8a8a8a"/>
@@ -109,7 +111,7 @@ function dash(keepScroll) {
     <div class="lg"><span style="--c:#fff">Acessos</span><span style="--c:#FFD60A">Contatos</span><span style="--c:#8a8a8a">Cliques no checkout</span></div>` : `<div class="empty">Sem dados nesse período.</div>`;
 
   /* origens */
-  const org = S.origins.length ? `<div class="tw"><table><tr><th>Origem</th><th class="r">Acessos</th><th class="r">Contatos</th><th class="r">% contato</th><th class="r">Cliques</th><th class="r">% clique</th></tr>` +
+  const org = S.origins.length ? `<div class="tw"><table><tr><th>Origem</th><th class="r">Acessos</th><th class="r">Terminaram</th><th class="r">% terminou</th><th class="r">Cliques</th><th class="r">% clique</th></tr>` +
     S.origins.map(o => `<tr><td><b>${esc(o.src)}</b>${o.camp !== "-" ? `<br><span style="color:#888;font-size:12px">${esc(o.camp)}</span>` : ""}</td><td class="r">${o.visitors}</td><td class="r">${o.leads}</td><td class="r">${fp(pct(o.leads, o.visitors))}</td><td class="r">${o.clicks}</td><td class="r">${fp(pct(o.clicks, o.visitors))}</td></tr>`).join("") + `</table></div>` : `<div class="empty">Sem dados nesse período.</div>`;
 
   /* perfil */
@@ -146,10 +148,10 @@ function dash(keepScroll) {
       <div class="card"><h2>Até onde as pessoas chegam</h2><p class="sub">Cada linha é uma etapa. A porcentagem é sobre todos que abriram o quiz. A última coluna mostra quanto se perdeu em relação à etapa anterior.</p>${garg}
         <div class="fr hd2"><span></span><span>Etapa</span><span></span><span style="text-align:right">Pessoas</span><span style="text-align:right">% total</span><span style="text-align:right">Saída</span></div>${rows}</div>
       <div style="display:grid;gap:18px;align-content:start">
-        <div class="card"><h2>Por dia</h2><p class="sub">Acessos, contatos e cliques no checkout.</p>${daily}</div>
+        <div class="card"><h2>Por dia</h2><p class="sub">Acessos, quem terminou o quiz e cliques no checkout.</p>${daily}</div>
         <div class="card"><h2>De onde vêm</h2><p class="sub">Pelos links com utm do anúncio. Sem utm aparece como "direto".</p>${org}</div>
       </div></div>
-    <div class="card"><h2>Perfil de quem deixou contato</h2><p class="sub">Porcentagem sobre ${T.leads} ${T.leads === 1 ? "contato" : "contatos"} no período. Índice Titã médio: <b style="color:#fff">${T.indice_medio ?? "-"}</b>. Aceitaram lembretes no WhatsApp: <b style="color:#fff">${T.optin}</b>.</p>${prof ? `<div class="prof">${prof}</div>` : `<div class="empty">Sem contatos nesse período.</div>`}</div>
+    <div class="card"><h2>Perfil de quem terminou o quiz</h2><p class="sub">Porcentagem sobre ${T.leads} ${T.leads === 1 ? "pessoa" : "pessoas"} no período. Índice Titã médio: <b style="color:#fff">${T.indice_medio ?? "-"}</b>. Aceitaram lembretes no WhatsApp: <b style="color:#fff">${T.optin}</b>.</p>${prof ? `<div class="prof">${prof}</div>` : `<div class="empty">Sem contatos nesse período.</div>`}</div>
     <div class="card"><h2>Contatos</h2><p class="sub">Clique numa linha pra ver as respostas. Clique no número pra chamar no WhatsApp.</p>${leads}</div>
     <p class="foot">Atualizado às ${state.at.toLocaleTimeString("pt-BR")} · atualiza sozinho a cada 30 segundos</p>
   </main>`;

@@ -63,9 +63,10 @@ function bar(i){
   var b=document.getElementById("bk");if(b)b.onclick=function(){go(i-1,true)};
 }
 function go(i,back){
-  cur=Math.max(0,Math.min(STEPS.length-1,i));sticky.classList.remove("show");
+  i=Math.max(0,Math.min(STEPS.length-1,i));if(STEPS[i].t=="contact")i=back?i-1:i+1;
+  cur=i;sticky.classList.remove("show");
   if(io){io.disconnect();io=null}
-  track('step',cur,{t:STEPS[cur].t});if(cur==CT+3)pixel('ViewContent');
+  track('step',cur,{t:STEPS[cur].t});if(STEPS[cur].t=='res'&&!A._saved){A._saved=1;saveLead(leadData());pixel('Lead')}if(cur==CT+3)pixel('ViewContent');
   bar(cur);stage.className="stage"+(back?" bk":"");stage.style.animation="none";stage.offsetHeight;stage.style.animation="";
   render(cur);window.scrollTo({top:0});watch();
 }
@@ -88,7 +89,7 @@ function intro(){
   put('<h1 style="text-align:center;margin-top:6px">Seu corpo é a sua <span style="text-shadow:0 0 24px #fff">academia</span></h1>'+
   '<p class="sub" style="text-align:center;margin:12px 4px 0">Descubra seu nível na calistenia e receba um plano de 12 semanas pro seu corpo. Leva 2 minutos.</p>'+
   '<div class="hero"><img src="'+IMG.frente+'" alt=""></div>'+
-  ba(4,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">19 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
+  ba(4,'A mudança que o plano busca em 12 semanas')+'<div class="chips"><span class="chip">18 etapas rápidas</span><span class="chip">Plano pro seu nível</span><span class="chip">Sem equipamento</span></div>'+
   '<div class="foot"><button class="btn pulse" id="go">COMEÇAR O TESTE</button><p class="hint">Só o peso do seu corpo. Sem academia.</p></div>');
   document.getElementById("go").onclick=next;
 }
@@ -172,7 +173,7 @@ function result(){
   var n=nivel(),ob=A.obst||"naosei",ix=indice(),po=potencial(),B=bars(),segs="";
   for(var k=1;k<=3;k++)segs+='<i class="'+(k<=n.i?'on':'')+'"></i>';
   var fs=FASES[nkey()].map(function(f){return '<div class="ph2"><span class="w">'+f[0].toUpperCase()+'</span><b>'+f[1]+'</b><p>'+f[2]+'</p></div>'}).join("");
-  put('<div class="lvl rv"><div class="kick">'+esc((A.nome||"SEU").toUpperCase())+', SEU RESULTADO</div>'+
+  put('<div class="lvl rv"><div class="kick">'+(A.nome?esc(A.nome.toUpperCase())+', SEU RESULTADO':'SEU RESULTADO')+'</div>'+
    '<div class="idx" style="--o:'+Math.round(502*(1-ix/100))+'"><svg viewBox="0 0 176 176"><circle class="bg" cx="88" cy="88" r="80"/><circle class="fg" cx="88" cy="88" r="80"/></svg><b class="cu" data-c="'+ix+'">0</b></div>'+
    '<div class="kick" style="margin:-2px 0 12px">ÍNDICE TITÃ HOJE</div>'+
    '<div class="kick" style="margin-top:6px">SEU NÍVEL</div><div class="big">'+n.n+'</div><div class="meter">'+segs+'</div>'+
@@ -191,7 +192,7 @@ function result(){
 function offer(){
   var n=nivel(),B=bars();
   put('<div style="text-align:center;padding-top:6px" class="rv"><span class="tag">SEU PLANO ESTÁ PRONTO</span>'+
-  '<h2 style="font-size:35px;margin:14px 0 8px">'+esc(A.nome||"Seu")+', seu plano de 12 semanas está pronto</h2>'+
+  '<h2 style="font-size:35px;margin:14px 0 8px">'+(A.nome?esc(A.nome)+', seu plano de 12 semanas está pronto':'Seu plano de 12 semanas está pronto')+'</h2>'+
   '<p class="sub" style="margin-bottom:6px">É o <b style="color:#fff">Protocolo Titã</b>: um app com tudo pronto. Você abre, vê o treino do dia e segue. Só com o peso do corpo.</p></div>'+
   '<div class="rv"><div class="glow box"><h3>Montado pra você</h3>'+
    '<div class="ck"><i>✓</i><span>Nível <b>'+n.n+'</b>, com treinos na dificuldade certa</span></div>'+
@@ -233,7 +234,7 @@ document.querySelectorAll(".rev [data-go]").forEach(function(b){b.onclick=functi
  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  (function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;if(p.y<0){p.y=1;p.x=Math.random()}x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.3);x.fillStyle="rgba(255,255,255,"+p.a+")";x.shadowColor="#fff";x.shadowBlur=6;x.fill()});requestAnimationFrame(f)})()})();
 
-function leadData(){return {nome:A.nome,whatsapp:A.zap||null,whatsapp_optin:!!(A.optin&&A.zap),nivel:nivel().n,indice:indice(),potencial:potencial(),
+function leadData(){return {nome:A.nome||null,whatsapp:A.zap||null,whatsapp_optin:!!(A.optin&&A.zap),nivel:nivel().n,indice:indice(),potencial:potencial(),
  respostas:{obj:A.obj,area:A.area,idade:A.idade,corpo:A.corpo,exp:A.exp,tentou:A.tentou,flex:A.flex,barra:A.barra,prancha:A.prancha,local:A.local,dias:A.dias,tempo:A.tempo,alim:A.alim,obst:A.obst,comp:A.comp}}}
 document.getElementById("stickybtn").href=checkoutUrl();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.btn.y");if(a&&a.href&&a.href.indexOf("cakto")>-1){track("checkout_click",cur);pixel("InitiateCheckout")}});
